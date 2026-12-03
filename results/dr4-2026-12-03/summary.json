@@ -1,0 +1,137 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "dark-lens-dr4-v1",
+ "id": "4eb59800759f",
+ "field": "near-misses",
+ "run": "20261202T074546Z-near-misses",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-03T13:16:50.484008+00:00",
+ "finished_at": "2026-12-03T21:05:46.658556+00:00",
+ "duration_seconds": 28136,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 720
+ },
+ "peak_memory_gb": 0.14,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-git",
+   "cmd": "git clone --depth 1 https://github.com/munimtechnologies/dark-lens-dr4 /tmp/d",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "setup-02-git",
+   "cmd": "git clone --depth 1 https://github.com/munimtechnologies/gj3512-giants-dr4 /tmp/g",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "setup-03-python",
+   "cmd": "python -c \"import os,shutil; [shutil.copy2(os.path.join('/tmp/d', f), '/work/' + f) for f in os.listdir('/tmp/d') if f.endswith(('.py', '.txt', '.md'))]; shutil.copy2('/tmp/g/io_gaia.py', '/work/io_gaia.py'); shutil.copytree('/tmp/g/gaiaorb', '/work/gaiaorb', dirs_exist_ok=True)\"",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "setup-04-pip",
+   "cmd": "pip install -r /work/requirements.txt",
+   "exit": 0,
+   "seconds": 39
+  },
+  {
+   "step": "run-01-python",
+   "cmd": "python -c \"import time; s = 1796211600 - time.time(); print('waiting for Gaia DR4 until 2026-12-02T11:40Z, seconds:', max(0, int(s)), flush=True); time.sleep(max(0, s))\"",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-02-python",
+   "cmd": "python -m unittest -v test_darklens test_control test_extra test_wicker",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-python",
+   "cmd": "python bh_job.py --data-dir /data --out-dir /out",
+   "exit": 0,
+   "seconds": 8545
+  },
+  {
+   "step": "run-04-python",
+   "cmd": "python control_job.py --data-dir /data --out-dir /out",
+   "exit": 0,
+   "seconds": 314
+  },
+  {
+   "step": "run-05-python",
+   "cmd": "python extra_job.py --data-dir /data --out-dir /out",
+   "exit": 0,
+   "seconds": 3145
+  },
+  {
+   "step": "run-06-python",
+   "cmd": "python wicker_job.py --data-dir /data --out-dir /out",
+   "exit": 0,
+   "seconds": 15970
+  }
+ ],
+ "out_files": [
+  "control/points_gaia19bld.csv",
+  "control/results_control.json",
+  "events.csv",
+  "extra/points_gaia18cbf.csv",
+  "extra/points_gaia19dke.csv",
+  "extra/results_extra.json",
+  "points/OB150145.csv",
+  "points/OB150149.csv",
+  "points/OB150211.csv",
+  "points/OB160293.csv",
+  "points/OB160689.csv",
+  "points/OB180410.csv",
+  "points/OB180483.csv",
+  "points/OB180662.csv",
+  "points/OB190169.csv",
+  "results.json",
+  "wicker/points_gaia17bdk.csv",
+  "wicker/points_gaia18ajt.csv",
+  "wicker/points_gaia18akb.csv",
+  "wicker/points_gaia18bmt.csv",
+  "wicker/points_gaia18ceb.csv",
+  "wicker/points_gaia18cib.csv",
+  "wicker/points_gaia18cik.csv",
+  "wicker/points_gaia18cjk.csv",
+  "wicker/points_gaia18cnm.csv",
+  "wicker/points_gaia18cov.csv",
+  "wicker/points_gaia18dep.csv",
+  "wicker/points_gaia18dif.csv",
+  "wicker/points_gaia19aqw.csv",
+  "wicker/points_gaia19bcm.csv",
+  "wicker/points_gaia19bii.csv",
+  "wicker/points_gaia19chi.csv",
+  "wicker/points_gaia19dae.csv",
+  "wicker/points_gaia19dtd.csv",
+  "wicker/points_gaia19eca.csv",
+  "wicker/points_gaia19eim.csv",
+  "wicker/points_gaia19eku.csv",
+  "wicker/results_wicker.json"
+ ],
+ "out_files_total": 38,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-06-python stdout] 3137278271903\n[13066.8s] wicker: Gaia18cnm: NOT_DETECTED -0.9312373082686498\n[13613.4s] wicker: Gaia19eim: NOT_DETECTED 0.7089119125517644\n[14163.9s] wicker: Gaia19eku: NOT_DETECTED 0.6934504628498508\n[14633.5s] DataLink retry 1 4053432770808543619: HTTP Error 500: 500\n[14673.7s] DataLink retry 2 4053432770808543619: HTTP Error 500: 500\n[14714.9s] DataLink retry 3 4053432770808543619: HTTP Error 500: 500\n[14768.7s] DataLink retry 1 4053432770808543619: HTTP Error 500: 500\n[14802.8s] DataLink retry 2 4053432770808543619: HTTP Error 500: 500\n[14850.0s] DataLink retry 3 4053432770808543619: HTTP Error 500: 500\n[14900.0s] DataLink retry 1 4053432770808543619: HTTP Error 500: 500\n[14936.3s] DataLink retry 2 4053432770808543619: HTTP Error 500: 500\n[14978.5s] DataLink retry 3 4053432770808543619: HTTP Error 500: 500\n[15031.3s] DataLink retry 1 4053432770808543619: HTTP Error 500: 500\n[15063.3s] DataLink retry 2 4053432770808543619: HTTP Error 500: 500\n[15107.3s] DataLink retry 3 4053432770808543619: HTTP Error 500: 500\n[15357.3s] wicker: Gaia17bdk: NOT_DETECTED -0.4762604419391165\n[15968.9s] wicker: Gaia18cik: NOT_DETECTED 0.6831697103632887\n[15968.9s] wicker: P1 PARTLY; P3 NO_PRIOR_FITS\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261202T074546Z-near-misses\\dr4day\\darklens)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-dark-lens-dr4, kept for later jobs)"
+ },
+ "note": ""
+}
